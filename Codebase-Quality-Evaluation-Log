@@ -1,0 +1,883 @@
+
+## RL-Style Iterative Assessment of 10 Open Source Projects
+
+**Date**: 2026-02-01
+**Methodology**: Evaluate → Observe Gaps → Update Policy → Continue
+
+---
+
+## 🎯 Selected Projects (Diverse Types)
+
+| # | Project | Type | Language | Stars |
+| --- | --- | --- | --- | --- |
+| 1 | **Zustand** | State Management | TypeScript | 55.7k |
+| 2 | **Vitest** | Testing Framework | TypeScript | 15.5k |
+| 3 | **Tauri** | Desktop/Mobile Framework | Rust + TS | 98.9k |
+| 4 | **k9s** | CLI Tool (Kubernetes) | Go | TBD |
+| 5 | **Ollama** | Local LLM Runtime | Go | TBD |
+| 6 | **Excalidraw** | Drawing Tool | TypeScript | TBD |
+| 7 | **Turborepo** | Build System | Go + TS | TBD |
+| 8 | **FastAPI** | Web Framework | Python | TBD |
+| 9 | **Deno** | JS Runtime | Rust | TBD |
+| 10 | **Raylib** | Game Library | C | TBD |
+
+---
+
+## 📊 Project 1: Zustand (pmndrs/zustand)
+
+### Basic Info
+
+- **Type**: React State Management Library
+- **Stars**: 55.7k | **Contributors**: 322 | **Releases**: 98
+- **Languages**: TypeScript 97.8%, JavaScript 2.2%
+- **Used by**: 854k+ projects
+
+### Dimension Evaluation
+
+| Dimension | Score | Notes |
+| --- | --- | --- |
+| **Project Structure** | 4.5/5 | Clear separation: src/, tests/, docs/, examples/ |
+| **Dependency Management** | 5/5 | pnpm workspace, lockfile, minimal deps |
+| **Build System** | 4/5 | Rollup for bundle |
+| **Code Style** | 4.5/5 | ESLint flat config (.mjs), Prettier |
+| **Type System** | 5/5 | First-class TS, excellent type inference |
+| **Testing Strategy** | 5/5 | Vitest, comprehensive tests |
+| **Documentation** | 5/5 | Excellent README, dedicated docs site |
+| **AI Dev Readiness** | 2/5 | ❌ No CLAUDE.md or AGENTS.md |
+
+**Overall**: 4.4/5
+
+### 🔍 Framework Gap #1: Middleware Architecture
+
+**Observation**: Composable middleware pattern (devtools → persist → immer)
+**Policy Update**: Add “Middleware Architecture” sub-dimension
+
+---
+
+## 📊 Project 2: Vitest (vitest-dev/vitest)
+
+### Basic Info
+
+- **Type**: Testing Framework (Vite-powered)
+- **Stars**: 15.5k | **Contributors**: 672 | **Releases**: 424
+- **Languages**: TypeScript 94.4%
+- **Used by**: 529k+ projects
+
+### Dimension Evaluation
+
+| Dimension | Score | Notes |
+| --- | --- | --- |
+| **Project Structure** | 5/5 | Excellent monorepo: packages/, categorized test/ |
+| **Dependency Management** | 5/5 | pnpm + patches/ for fixes |
+| **Build System** | 5/5 | Vite-based, fast |
+| **Code Style** | 5/5 | ESLint, strict |
+| **Type System** | 5/5 | Multiple tsconfig (base, build, check) |
+| **Testing Strategy** | 5/5 | Dogfooding - tests itself! |
+| **Documentation** | 5/5 | VitePress docs |
+| **AI Dev Readiness** | 5/5 | ✅ CLAUDE.md + AGENTS.md! |
+
+**Overall**: 5.0/5 ⭐
+
+### 🔍 Framework Gaps Discovered
+
+- **#2**: Test Directory Organization (categorized test/)
+- **#3**: Multiple TypeScript Configs
+- **#4**: Dependency Patching (patches/)
+
+---
+
+## 📊 Project 3: Tauri (tauri-apps/tauri)
+
+### Basic Info
+
+- **Type**: Desktop/Mobile Application Framework
+- **Stars**: 98.9k | **Contributors**: 506 | **Releases**: 1,531
+- **Languages**: Rust 83.6%, TypeScript 6.7%
+- **License**: Apache-2.0 OR MIT (Dual)
+
+### Dimension Evaluation
+
+| Dimension | Score | Notes |
+| --- | --- | --- |
+| **Project Structure** | 5/5 | Multi-language monorepo: crates/ + packages/ |
+| **Dependency Management** | 5/5 | Cargo.lock + pnpm-lock, renovate + dependabot |
+| **Build System** | 5/5 | Cargo + pnpm coordinated |
+| **Code Style** | 5/5 | rustfmt.toml + Prettier |
+| **Type System** | 5/5 | Rust + TypeScript |
+| **Security** | 5/5 | audits/, supply-chain/, SPDX |
+| **Documentation** | 5/5 | ARCHITECTURE.md! |
+| **AI Dev Readiness** | 3/5 | .devcontainer but no CLAUDE.md |
+
+**Overall**: 4.8/5
+
+### 🔍 Framework Gaps Discovered
+
+- **#5**: Security-First Architecture (audits/, supply-chain/)
+- **#6**: ARCHITECTURE.md Pattern
+- **#7**: Multi-Language Coordination
+
+---
+
+## 🧠 Framework Evolution (After 3 Projects)
+
+### New Dimensions Added
+
+| Dimension | Weight | Source |
+| --- | --- | --- |
+| Middleware Architecture | 0.6 | Zustand |
+| Test Organization | 0.7 | Vitest |
+| Dependency Patching | 0.5 | Vitest |
+| Multi-Language Coordination | 0.8 | Tauri |
+| Supply Chain Security | 0.9 | Tauri |
+| Architecture Documentation | 0.8 | Tauri |
+
+### Best Practices Extracted
+
+| Pattern | Source |
+| --- | --- |
+| `CLAUDE.md` + `AGENTS.md` | Vitest |
+| `patches/` directory | Vitest |
+| `ARCHITECTURE.md` | Tauri |
+| `audits/` + `supply-chain/` | Tauri |
+| Multiple tsconfig files | Vitest |
+
+---
+
+## 📊 Project 4: k9s (derailed/k9s)
+
+### Basic Info
+
+- **Type**: Kubernetes CLI Tool (Terminal UI)
+- **Stars**: 31.8k | **Contributors**: 345 | **Releases**: 255
+- **Languages**: Go 99.7%
+- **License**: Apache-2.0
+
+### Dimension Evaluation
+
+| Dimension | Score | Notes |
+| --- | --- | --- |
+| **Project Structure** | 4.5/5 | Clear: cmd/, internal/, plugins/, skins/ |
+| **Dependency Management** | 4/5 | go.mod + go.sum, but no Dependabot |
+| **Build System** | 5/5 | Makefile + goreleaser |
+| **Code Style** | 5/5 | .golangci.yml (comprehensive Go linting) |
+| **Testing Strategy** | 4/5 | testdata/, but limited test coverage |
+| **Documentation** | 5/5 | Excellent README, dedicated docs site |
+| **Release Automation** | 5/5 | .goreleaser.yml, multi-platform releases |
+| **Plugin Architecture** | 5/5 | ⭐ plugins/ + skins/ extensibility |
+| **AI Dev Readiness** | 2/5 | ❌ No CLAUDE.md or AGENTS.md |
+
+**Overall**: 4.4/5
+
+### 🔍 Framework Gaps Discovered
+
+**#8: Plugin/Extension Architecture (CLI Tools)**
+- **Observation**: Sophisticated plugin system + skins customization
+- **Pattern**: plugins/ directory with YAML-based plugin definitions
+- **Policy Update**: Add “Extensibility Architecture” dimension for CLI tools:
+- Plugin system design
+- Theme/skin customization
+- Configuration file patterns (YAML-based)
+- **Weight**: 0.8
+
+**#9: Changelog Organization**
+- **Observation**: change_logs/ directory for structured release notes
+- **Pattern**: Separate changelog files per release
+- **Policy Update**: Add to Release Management dimension:
+- Changelog organization strategy
+- Per-release vs single CHANGELOG.md
+- **Weight**: 0.5
+
+**#10: Go-Specific Patterns**
+- **Observation**: Standard Go project layout (cmd/, internal/)
+- **Key Files**: .golangci.yml, .goreleaser.yml, Makefile
+- **Policy Update**: Add Go-specific evaluation criteria:
+- golangci-lint configuration completeness
+- goreleaser setup for multi-platform builds
+- cmd/ vs internal/ separation
+- **Weight**: 0.7
+
+### Patterns Extracted
+
+- `plugins/` + `skins/` for extensibility
+- `.golangci.yml` for comprehensive Go linting
+- `.goreleaser.yml` for release automation
+- `change_logs/` directory structure
+- Multiple CI systems (.github, .semaphore, .travis)
+
+---
+
+## 📊 Project 5: Ollama (ollama/ollama)
+
+### Basic Info
+
+- **Type**: Local LLM Runtime
+- **Stars**: 156k ⭐ (Highest in evaluation!)
+- **Contributors**: 550 | **Releases**: 160
+- **Languages**: Go 47%, C 38.9%, TypeScript 6.1%, C++ 2.1%
+- **License**: MIT
+
+### Dimension Evaluation
+
+| Dimension | Score | Notes |
+| --- | --- | --- |
+| **Project Structure** | 5/5 | Domain-based: api/, server/, model/, llm/ |
+| **Dependency Management** | 4.5/5 | go.mod + CMake for C/C++ |
+| **Build System** | 5/5 | Go + CMake multi-language coordination |
+| **Code Style** | 5/5 | .golangci.yaml |
+| **Type System** | 4.5/5 | Go + C interop |
+| **Documentation** | 5/5 | docs/, CONTRIBUTING.md, SECURITY.md |
+| **Security** | 5/5 | SECURITY.md for responsible disclosure |
+| **Multi-Language Coordination** | 5/5 | ⭐ Go + C/C++ + TypeScript |
+| **API Design** | 5/5 | OpenAI-compatible REST API |
+| **AI Dev Readiness** | 2/5 | ❌ No CLAUDE.md or AGENTS.md |
+
+**Overall**: 4.6/5
+
+### 🔍 Framework Gaps Discovered
+
+**#11: Domain-Based Directory Organization**
+- **Observation**: Excellent separation by business domain
+- **Pattern**:
+`api/       # API definitions   server/    # Server implementation     model/     # Model management   llm/       # LLM runtime   auth/      # Authentication   convert/   # Format conversion`
+- **Policy Update**: Add “Domain-Based Organization” pattern (alternative to feature-based)
+- **Weight**: 0.8
+
+**#12: Go + C/C++ Interop Pattern**
+- **Observation**: CMakeLists.txt + go.mod coordination
+- **Pattern**: Go cgo for native performance, CMake for C/C++ builds
+- **Policy Update**: Extend Multi-Language Coordination for Go + native code
+- **Weight**: 0.7
+
+### Patterns Extracted
+
+- Domain-based directory organization
+- SECURITY.md for vulnerability reporting
+- CONTRIBUTING.md for contributor guidance
+- OpenAI-compatible API design
+- Separate client libraries (ollama-python, ollama-js)
+
+---
+
+## 📊 Project 6: FastAPI (fastapi/fastapi)
+
+### Basic Info
+
+- **Type**: Python Web Framework
+- **Stars**: 94.5k | **Contributors**: 882 | **Releases**: 249
+- **Languages**: Python 100%
+- **License**: MIT
+- **Used by**: 841k+ projects ⭐
+
+### Repository Structure
+
+```
+.github/          # GitHub workflows
+docs/             # Documentation
+docs_src/         # Documentation source examples (testable!)
+fastapi/          # Main source code
+scripts/          # Utility scripts
+tests/            # Tests
+.pre-commit-config.yaml
+.python-version
+pyproject.toml    # Project configuration
+uv.lock           # Lock file (modern uv package manager)
+CONTRIBUTING.md
+SECURITY.md
+CITATION.cff      # Academic citation format
+pdm_build.py      # Build hook
+```
+
+### Dimension Evaluation
+
+| Dimension | Score | Notes |
+| --- | --- | --- |
+| **Project Structure** | 5/5 | Clean separation: fastapi/, docs/, tests/, scripts/ |
+| **Dependency Management** | 5/5 | pyproject.toml + uv.lock (modern tooling) |
+| **Build System** | 5/5 | PDM/Hatch build + uv for deps |
+| **Code Style** | 5/5 | .pre-commit-config.yaml (ruff + mypy) |
+| **Type System** | 5/5 | Strict mypy, type hints throughout |
+| **Testing Strategy** | 5/5 | Comprehensive tests/, strict pytest config |
+| **Documentation** | 5/5 | Excellent docs/ + docs_src/ (example-driven) |
+| **Release Automation** | 5/5 | 249 releases, GitHub Actions |
+| **Security** | 5/5 | SECURITY.md for responsible disclosure |
+| **Community Standards** | 5/5 | CONTRIBUTING.md, CITATION.cff |
+| **AI Dev Readiness** | 2/5 | ❌ No CLAUDE.md or AGENTS.md |
+
+**Overall**: 4.7/5 ⭐ (Highest quality Python project)
+
+### 🔍 Framework Gaps Discovered
+
+**#13: Documentation Examples Pattern (docs_src/)**
+- **Observation**: Separate `docs_src/` directory with working code examples
+- **Pattern**:
+- `docs/` contains markdown documentation
+- `docs_src/` contains runnable Python examples
+- Examples are tested as part of CI
+- Documentation references actual tested code
+- **Policy Update**: Add “Documentation Example Testing” sub-dimension
+- Separation of docs and testable examples
+- Example code coverage in CI
+- Runnable documentation pattern
+- **Weight**: 0.7
+
+**#14: Python-Specific Modern Tooling**
+- **Observation**: Uses modern Python tooling stack
+- **Pattern**:
+- pyproject.toml as single config (PEP 518/621)
+- uv.lock for deterministic deps (Astral’s uv)
+- ruff for linting/formatting (replaces black/isort/flake8)
+- mypy strict mode for type checking
+- .pre-commit-config.yaml for git hooks
+- **Policy Update**: Add “Python-Specific Patterns” dimension
+- Modern pyproject.toml usage
+- Lock file strategy (uv.lock, poetry.lock, pdm.lock)
+- Ruff adoption (vs black/flake8)
+- Type checking strictness (mypy strict)
+- **Weight**: 0.7
+
+**#15: Academic Citation Support (CITATION.cff)**
+- **Observation**: CITATION.cff enables proper academic citation
+- **Pattern**: Citation File Format for research reproducibility
+- **Policy Update**: Add to Documentation dimension
+- CITATION.cff for research/academic projects
+- **Weight**: 0.3 (niche but valuable for academic projects)
+
+### Patterns Extracted
+
+- `docs/` + `docs_src/` documentation-example separation
+- pyproject.toml (single source of truth)
+- uv.lock (fast, deterministic dependency resolution)
+- ruff (unified linting/formatting, replaces multiple tools)
+- mypy strict mode for comprehensive type checking
+- CITATION.cff for academic references
+- OpenAPI/JSON Schema standards compliance
+
+---
+
+## 📊 Project 7: Excalidraw (excalidraw/excalidraw)
+
+### Basic Info
+
+- **Type**: Virtual Whiteboard / Drawing Tool
+- **Stars**: 110k | **Contributors**: 346 | **Releases**: 14
+- **Languages**: TypeScript 94%, SCSS 2.6%, MDX 2%
+- **License**: MIT
+
+### Repository Structure
+
+```
+.github/          # GitHub workflows
+.husky/           # Git hooks
+.codesandbox/     # CodeSandbox config
+dev-docs/         # Developer documentation
+examples/         # Usage examples
+excalidraw-app/   # Main web app (excalidraw.com)
+firebase-project/ # Firebase config
+packages/         # NPM packages (monorepo)
+  ├── excalidraw/   # Main React component
+  ├── common/       # Shared constants
+  ├── math/         # Geometry functions
+  ├── element/      # Element management
+  └── utils/        # Export utilities
+public/           # Static assets
+scripts/          # Build scripts
+CLAUDE.md         # ✅ AI Development Readiness!
+CONTRIBUTING.md
+Dockerfile
+docker-compose.yml
+vitest.config.mts
+```
+
+### Dimension Evaluation
+
+| Dimension | Score | Notes |
+| --- | --- | --- |
+| **Project Structure** | 5/5 | Excellent monorepo: packages/, examples/, excalidraw-app/ |
+| **Dependency Management** | 5/5 | Yarn workspaces, strict build order |
+| **Build System** | 5/5 | Vite-based, multi-package coordinated builds |
+| **Code Style** | 5/5 | ESLint + Prettier + Husky + lint-staged |
+| **Type System** | 5/5 | TypeScript throughout |
+| **Testing Strategy** | 5/5 | Vitest + canvas-mock |
+| **Documentation** | 5/5 | dev-docs/, external docs.excalidraw.com |
+| **Release Automation** | 4.5/5 | GitHub Actions, Docker multi-platform |
+| **Deployment Options** | 5/5 | Vercel, Docker, Firebase |
+| **AI Dev Readiness** | 5/5 | ✅ **CLAUDE.md** present! |
+
+**Overall**: 4.9/5 ⭐ (Excellent with AI readiness!)
+
+### 🔍 Framework Gaps Discovered
+
+**#16: Dual App + Library Architecture**
+- **Observation**: Same repo serves both a deployed app AND an npm package
+- **Pattern**:
+- `excalidraw-app/` - Standalone web application (excalidraw.com)
+- `packages/excalidraw/` - Publishable npm component
+- Clear separation allows both use cases
+- **Policy Update**: Add “Distribution Model Flexibility” dimension
+- App + Library from same codebase
+- Clear entrypoint separation
+- **Weight**: 0.7
+
+**#17: Modular Package Architecture**
+- **Observation**: Foundation packages with strict dependency order
+- **Pattern**:
+- `@excalidraw/common` → `@excalidraw/math` → `@excalidraw/element` → `@excalidraw/excalidraw`
+- Build order enforced in package.json scripts
+- **Policy Update**: Add to Build System dimension
+- Monorepo dependency ordering
+- Inter-package build coordination
+- **Weight**: 0.6
+
+**#18: Environment Configuration Pattern**
+- **Observation**: Separate .env files for development/production
+- **Pattern**:
+- `.env.development` - Local dev settings
+- `.env.production` - Production settings
+- **Policy Update**: Add to Configuration dimension
+- Environment-specific config files
+- **Weight**: 0.4
+
+### Patterns Extracted
+
+- **CLAUDE.md** for AI development guidance ⭐
+- `packages/` with strict dependency order
+- `excalidraw-app/` separate from library
+- `.env.development` + `.env.production` separation
+- `dev-docs/` for internal documentation
+- Docker + docker-compose for self-hosting
+- Crowdin integration for i18n (crowdin.yml)
+
+---
+
+## 📊 Project 8: Turborepo (vercel/turborepo)
+
+### Basic Info
+
+- **Type**: Monorepo Build System
+- **Stars**: 29.2k | **Contributors**: 630 | **Releases**: 523
+- **Languages**: Rust 77.5%, TypeScript 14.6%, Raku 5.2%
+- **License**: MIT
+
+### Repository Structure
+
+```
+.cargo/           # Cargo config
+.config/          # Config files
+.cursor/          # Cursor IDE config
+.devcontainer/    # Dev container setup
+.husky/           # Git hooks
+.vscode/          # VS Code config
+buildcontainer/   # Build container
+cli/              # CLI package
+crates/           # Rust crates (core logic)
+docs/             # Documentation
+examples/         # Usage examples
+packages/         # JS/TS packages
+scripts/          # Utility scripts
+turborepo-tests/  # Integration tests
+skills/           # ⭐ Claude/AI Skills directory!
+.rustfmt.toml     # Rust formatting
+clippy.toml       # Rust linting
+deny.toml         # cargo-deny config
+socket.yaml       # Socket.dev security
+turbo.json        # Turbo configuration
+```
+
+### Dimension Evaluation
+
+| Dimension | Score | Notes |
+| --- | --- | --- |
+| **Project Structure** | 5/5 | Multi-language monorepo: crates/ + packages/ + cli/ |
+| **Dependency Management** | 5/5 | Cargo.lock + pnpm-lock, sophisticated |
+| **Build System** | 5/5 | Dogfooding - uses Turbo to build Turbo! |
+| **Code Style** | 5/5 | rustfmt.toml + clippy.toml + Prettier |
+| **Type System** | 5/5 | Rust + TypeScript |
+| **Testing Strategy** | 5/5 | Dedicated turborepo-tests/ directory |
+| **Security** | 5/5 | socket.yaml, deny.toml (cargo-deny) |
+| **Documentation** | 5/5 | Comprehensive docs/, skills/ for AI |
+| **Release Automation** | 5/5 | 523 releases, well-automated |
+| **AI Dev Readiness** | 5/5 | ✅ **skills/** directory with SKILL.md! |
+
+**Overall**: 5.0/5 ⭐ (Perfect score!)
+
+### 🔍 Framework Gaps Discovered
+
+**#19: Skills Directory Pattern**
+- **Observation**: Turborepo has `skills/` directory containing AI agent instructions
+- **Pattern**:
+- skills/turborepo/SKILL.md - AI guidance for Turborepo usage
+- skills/turborepo/references/ - Reference documentation
+- Structured for AI assistants to learn best practices
+- **Policy Update**: Add “AI Skills Directory” to AI Dev Readiness dimension
+- SKILL.md files for agent guidance
+- Reference materials for AI context
+- **Weight**: 0.9 (emerging best practice)
+
+**#20: cargo-deny Configuration (deny.toml)**
+- **Observation**: `deny.toml` for Rust dependency auditing
+- **Pattern**: License checking, security auditing, duplicate detection
+- **Policy Update**: Add to Rust-Specific Patterns
+- cargo-deny configuration
+- License compliance checking
+- **Weight**: 0.7
+
+**#21: socket.yaml for Supply Chain Security**
+- **Observation**: Socket.dev integration for npm security
+- **Pattern**: Real-time supply chain attack prevention
+- **Policy Update**: Add to Supply Chain Security dimension
+- socket.yaml for npm monitoring
+- **Weight**: 0.6
+
+### Patterns Extracted
+
+- `skills/` directory for AI development guidance ⭐
+- `deny.toml` for cargo-deny security
+- `socket.yaml` for npm supply chain
+- `.cursor/` for Cursor IDE support
+- Separate `turborepo-tests/` for integration tests
+- Dogfooding (uses Turbo to build itself)
+
+---
+
+## 📊 Project 9: Deno (denoland/deno)
+
+### Basic Info
+
+- **Type**: JavaScript/TypeScript Runtime
+- **Stars**: 106k | **Contributors**: 1,099 | **Releases**: 355
+- **Languages**: Rust 53.8%, TypeScript 33.8%, JavaScript 12.4%
+- **License**: MIT
+
+### Repository Structure
+
+```
+.cargo/           # Cargo config
+.devcontainer/    # Dev container
+.github/          # GitHub workflows + CONTRIBUTING.md
+bench_util/       # Benchmarking utilities
+cli/              # CLI implementation
+docs/             # Documentation
+ext/              # Extension modules
+libs/             # Library crates
+runtime/          # Runtime core
+tests/            # Tests
+tools/            # Development tools
+CLAUDE.md         # ✅ AI Development Guide!
+.dlint.json       # Deno linter config
+.dprint.json      # Dprint formatter config
+import_map.json   # Import map
+rust-toolchain.toml
+```
+
+### Dimension Evaluation
+
+| Dimension | Score | Notes |
+| --- | --- | --- |
+| **Project Structure** | 5/5 | Clear separation: cli/, runtime/, ext/, libs/ |
+| **Dependency Management** | 5/5 | Cargo.lock + submodules |
+| **Build System** | 5/5 | Cargo + custom tooling |
+| **Code Style** | 5/5 | dlint + dprint (own tools!) |
+| **Type System** | 5/5 | Rust + TypeScript |
+| **Testing Strategy** | 5/5 | Comprehensive tests/, WPT compliance |
+| **Documentation** | 5/5 | docs/, .github/CONTRIBUTING.md |
+| **Security** | 5/5 | Security-first design philosophy |
+| **Tooling Innovation** | 5/5 | Creates own linter/formatter (dlint, dprint) |
+| **AI Dev Readiness** | 5/5 | ✅ **CLAUDE.md** present! |
+
+**Overall**: 5.0/5 ⭐ (Perfect score!)
+
+### 🔍 Framework Gaps Discovered
+
+**#22: Custom Tooling Development**
+- **Observation**: Deno creates its own linter (dlint) and formatter (dprint)
+- **Pattern**:
+- `.dlint.json` - Custom linter configuration
+- `.dprint.json` - Custom formatter configuration
+- Tools are open-sourced separately
+- **Policy Update**: Add “Custom Tooling” dimension
+- Does project create its own dev tools?
+- Are custom tools reusable/open-sourced?
+- **Weight**: 0.5 (for mature projects)
+
+**#23: Extension Architecture (ext/)**
+- **Observation**: `ext/` directory for modular runtime extensions
+- **Pattern**: Separates core runtime from extensions (web APIs, crypto, etc.)
+- **Policy Update**: Add to Architecture dimension
+- Extension/plugin modularity
+- Core vs extension separation
+- **Weight**: 0.7
+
+**#24: import_map.json Pattern**
+- **Observation**: Uses import maps for dependency resolution
+- **Pattern**: Deno-native dependency management
+- **Policy Update**: Add to Deno-Specific Patterns
+- import_map.json usage
+- **Weight**: 0.4 (Deno-specific)
+
+### Patterns Extracted
+
+- **CLAUDE.md** for AI development guidance ⭐
+- `.dlint.json` + `.dprint.json` (custom tools)
+- `ext/` modular extension architecture
+- `libs/` for internal library crates
+- `bench_util/` for benchmarking
+- import_map.json for dependencies
+- rust-toolchain.toml for version pinning
+
+---
+
+## 📊 Project 10: Raylib (raysan5/raylib)
+
+### Basic Info
+
+- **Type**: Game Development Library
+- **Stars**: 29.7k | **Contributors**: 791 | **Releases**: 24
+- **Languages**: C 86%, Lua 7.7%, Makefile 2.9%, Zig 1%
+- **License**: zlib/libpng
+
+### Repository Structure
+
+```
+.github/          # GitHub workflows
+cmake/            # CMake modules
+examples/         # 140+ code examples!
+logo/             # Branding assets
+projects/         # IDE project templates
+src/              # Source code
+  ├── external/   # Bundled dependencies
+  ├── raylib.h    # Main header
+  ├── rlgl.h      # OpenGL abstraction
+  └── raymath.h   # Math utilities
+tools/            # Build/parser tools
+BINDINGS.md       # 70+ language bindings!
+CHANGELOG
+CMakeLists.txt
+CMakeOptions.txt
+CONTRIBUTING.md
+CONVENTIONS.md    # ⭐ Code conventions doc!
+FAQ.md
+HISTORY.md
+ROADMAP.md
+build.zig         # Zig build support
+build.zig.zon
+```
+
+### Dimension Evaluation
+
+| Dimension | Score | Notes |
+| --- | --- | --- |
+| **Project Structure** | 5/5 | Classic C library: src/, examples/, projects/ |
+| **Dependency Management** | 5/5 | Zero external deps - all bundled in src/external/ |
+| **Build System** | 5/5 | Multiple: Makefile, CMake, Zig, VS projects |
+| **Code Style** | 5/5 | CONVENTIONS.md documents style |
+| **Documentation** | 5/5 | Cheatsheet, Wiki, examples, FAQ.md |
+| **Examples** | 5/5 | ⭐ 140+ examples! Best in class |
+| **Cross-Platform** | 5/5 | Windows, Linux, macOS, Android, Web, RPI |
+| **Language Bindings** | 5/5 | ⭐ 70+ language bindings documented |
+| **Community Standards** | 5/5 | CONTRIBUTING, FAQ, HISTORY, ROADMAP |
+| **AI Dev Readiness** | 2/5 | ❌ No CLAUDE.md or AGENTS.md |
+
+**Overall**: 4.6/5
+
+### 🔍 Framework Gaps Discovered
+
+**#25: Zero External Dependencies Pattern**
+- **Observation**: All dependencies bundled in `src/external/`
+- **Pattern**:
+- No package manager dependencies
+- Vendored/embedded libraries
+- Self-contained builds
+- **Policy Update**: Add “Dependency Bundling Strategy” to Dependency Management
+- Vendored vs external dependencies
+- Benefits: reproducibility, no network needed
+- **Weight**: 0.6
+
+**#26: CONVENTIONS.md Pattern**
+- **Observation**: Explicit code conventions document
+- **Pattern**: Documents naming, style, patterns in dedicated file
+- **Policy Update**: Add to Code Style dimension
+- CONVENTIONS.md for style documentation
+- Alternative to pure linter config
+- **Weight**: 0.5
+
+**#27: Multi-Build-System Support**
+- **Observation**: Supports Makefile, CMake, Zig, VS projects simultaneously
+- **Pattern**:
+- CMakeLists.txt + CMakeOptions.txt
+- build.zig + build.zig.zon
+- projects/ with IDE templates
+- **Policy Update**: Add “Build System Flexibility” to Build System dimension
+- Multiple build system support
+- IDE project templates
+- **Weight**: 0.7
+
+**#28: Language Bindings Documentation (BINDINGS.md)**
+- **Observation**: Documents 70+ language bindings maintained by community
+- **Pattern**: Central documentation of ecosystem
+- **Policy Update**: Add “Ecosystem Documentation” dimension
+- BINDINGS.md for language ports
+- Community contribution tracking
+- **Weight**: 0.4 (for libraries)
+
+### Patterns Extracted
+
+- Zero external dependencies (all in src/external/)
+- CONVENTIONS.md for code style documentation
+- 140+ examples (best practice for learning)
+- BINDINGS.md for ecosystem documentation
+- Multiple build systems (CMake, Zig, Make, VS)
+- ROADMAP.md for project direction
+- Cheatsheet-based documentation
+- FAQ.md for common questions
+
+---
+
+## 🧠 Final Framework Evolution Summary
+
+### All Projects Evaluated
+
+| # | Project | Score | AI Ready | Key Pattern |
+| --- | --- | --- | --- | --- |
+| 1 | Zustand | 4.4/5 | ❌ | Middleware composition |
+| 2 | Vitest | 5.0/5 ⭐ | ✅ | CLAUDE.md + AGENTS.md |
+| 3 | Tauri | 4.8/5 | ⚠️ | ARCHITECTURE.md, audits/ |
+| 4 | k9s | 4.4/5 | ❌ | Plugin architecture |
+| 5 | Ollama | 4.6/5 | ❌ | Domain-based organization |
+| 6 | FastAPI | 4.7/5 | ❌ | docs_src/ pattern |
+| 7 | Excalidraw | 4.9/5 | ✅ | CLAUDE.md, dual app+lib |
+| 8 | Turborepo | 5.0/5 ⭐ | ✅ | skills/ directory |
+| 9 | Deno | 5.0/5 ⭐ | ✅ | CLAUDE.md, custom tools |
+| 10 | Raylib | 4.6/5 | ❌ | CONVENTIONS.md, 140+ examples |
+
+**Average Score**: 4.74/5
+**AI Readiness**: 4/10 projects (40%)
+
+### New Dimensions Added (Total: 28)
+
+| # | Dimension | Weight | Source |
+| --- | --- | --- | --- |
+| 1 | Middleware Architecture | 0.6 | Zustand |
+| 2 | Test Organization | 0.7 | Vitest |
+| 3 | Dependency Patching | 0.5 | Vitest |
+| 4 | Multi-Language Coordination | 0.8 | Tauri |
+| 5 | Supply Chain Security | 0.9 | Tauri |
+| 6 | Architecture Documentation | 0.8 | Tauri |
+| 7 | Plugin/Extension Architecture | 0.8 | k9s |
+| 8 | Changelog Organization | 0.5 | k9s |
+| 9 | Go-Specific Patterns | 0.7 | k9s |
+| 10 | Domain-Based Organization | 0.8 | Ollama |
+| 11 | Go + C/C++ Interop | 0.7 | Ollama |
+| 12 | Documentation Example Testing | 0.7 | FastAPI |
+| 13 | Python-Specific Modern Tooling | 0.7 | FastAPI |
+| 14 | Academic Citation (CITATION.cff) | 0.3 | FastAPI |
+| 15 | Dual App + Library Architecture | 0.7 | Excalidraw |
+| 16 | Modular Package Architecture | 0.6 | Excalidraw |
+| 17 | Environment Config Pattern | 0.4 | Excalidraw |
+| 18 | AI Skills Directory | 0.9 | Turborepo |
+| 19 | cargo-deny Configuration | 0.7 | Turborepo |
+| 20 | socket.yaml Security | 0.6 | Turborepo |
+| 21 | Custom Tooling Development | 0.5 | Deno |
+| 22 | Extension Architecture | 0.7 | Deno |
+| 23 | import_map.json Pattern | 0.4 | Deno |
+| 24 | Zero External Dependencies | 0.6 | Raylib |
+| 25 | CONVENTIONS.md Pattern | 0.5 | Raylib |
+| 26 | Multi-Build-System Support | 0.7 | Raylib |
+| 27 | Language Bindings Documentation | 0.4 | Raylib |
+| 28 | Example-Driven Documentation | 0.8 | Raylib |
+
+### Best Practices Catalog
+
+### AI Development Readiness
+
+| Pattern | Projects | Recommendation |
+| --- | --- | --- |
+| CLAUDE.md | Vitest, Excalidraw, Deno | ⭐ Highly recommended |
+| AGENTS.md | Vitest | Supplement to CLAUDE.md |
+| skills/ directory | Turborepo | ⭐ Emerging best practice |
+| .devcontainer | Tauri, Deno, Turborepo | Recommended |
+
+### Documentation Excellence
+
+| Pattern | Projects | Recommendation |
+| --- | --- | --- |
+| ARCHITECTURE.md | Tauri | System design docs |
+| CONVENTIONS.md | Raylib | Code style documentation |
+| CONTRIBUTING.md | All | Essential |
+| FAQ.md | Raylib | User support |
+| ROADMAP.md | Raylib | Project direction |
+| BINDINGS.md | Raylib | Ecosystem documentation |
+| docs_src/ | FastAPI | Testable examples |
+
+### Security Practices
+
+| Pattern | Projects | Recommendation |
+| --- | --- | --- |
+| audits/ | Tauri | Security audit records |
+| supply-chain/ | Tauri | cargo-vet verification |
+| SECURITY.md | Tauri, FastAPI, Ollama | Responsible disclosure |
+| deny.toml | Turborepo | cargo-deny for Rust |
+| socket.yaml | Turborepo | npm supply chain |
+
+### Build & Dependencies
+
+| Pattern | Projects | Recommendation |
+| --- | --- | --- |
+| patches/ | Vitest | Upstream fixes |
+| Multiple tsconfig | Vitest | TypeScript strategy |
+| crates/ + packages/ | Tauri, Turborepo | Multi-language |
+| src/external/ | Raylib | Zero external deps |
+
+### Key Insights
+
+1. **AI Readiness is the New Standard**: 40% of top projects now have CLAUDE.md or equivalent. This is emerging as a must-have for modern open source.
+2. **Perfect Scores Share Common Traits**: Vitest, Turborepo, and Deno all scored 5.0/5. They share:
+    - AI development guidance (CLAUDE.md/skills/)
+    - Multi-language coordination
+    - Comprehensive testing
+    - Strong security practices
+    - Excellent documentation
+3. **Security is Non-Negotiable**: Top projects have multiple security layers:
+    - SECURITY.md for disclosure
+    - Automated dependency auditing
+    - Supply chain verification
+4. **Documentation Goes Beyond README**: Best projects have:
+    - ARCHITECTURE.md
+    - CONVENTIONS.md
+    - FAQ.md
+    - ROADMAP.md
+    - Example-driven docs
+5. **Language-Specific Patterns Matter**:
+    - Rust: rustfmt.toml, clippy.toml, deny.toml, cargo-vet
+    - Go: .golangci.yml, .goreleaser.yml
+    - Python: pyproject.toml, uv.lock, ruff
+    - TypeScript: Multiple tsconfig files
+
+---
+
+## 📋 Framework v0.2 Recommendations
+
+Based on this evaluation, the Code Quality Framework should be updated to:
+
+1. **Add Level 8: AI Development Readiness** (weight: 0.9)
+    - CLAUDE.md presence
+    - AGENTS.md presence
+    - skills/ directory
+    - .devcontainer support
+2. **Expand Level 5: Operations**
+    - Add Supply Chain Security sub-dimension
+    - Add cargo-deny/socket.yaml patterns
+3. **Add Language-Specific Modules**
+    - Rust Module (rustfmt, clippy, deny, cargo-vet)
+    - Go Module (golangci, goreleaser)
+    - Python Module (pyproject.toml, uv, ruff)
+4. **Enhance Documentation Dimension**
+    - ARCHITECTURE.md
+    - CONVENTIONS.md
+    - FAQ.md
+    - ROADMAP.md
+    - BINDINGS.md
+5. **Add Project Type Variations**
+    - Library patterns
+    - CLI tool patterns
+    - Runtime patterns
+    - Framework patterns

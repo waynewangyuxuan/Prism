@@ -1,0 +1,24 @@
+# ============================================
+# Prism — Knowledge Extraction Factory
+# ============================================
+
+# Cloned repos (large, ephemeral, re-cloneable)
+incoming/*/
+
+# Intermediate analysis (regenerable from skills)
+workspace/*
+!workspace/.gitkeep
+
+# OS / Editor
+.DS_Store
+Thumbs.db
+*.swp
+*.swo
+*~
+
+# Node (if any tooling is added later)
+node_modules/
+
+# Keep empty dirs tracked
+!incoming/.gitkeep
+!workspace/.gitkeep

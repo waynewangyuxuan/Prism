@@ -7,6 +7,7 @@
 | Module | Domain | Source Projects | Commit | Date | Status |
 |--------|--------|----------------|--------|------|--------|
 | [ai-context-orchestration](ai-context-orchestration/) | AI 编排（上下文调度 + 管线组合） | SillyTavern, ComfyUI | HEAD@2026-02-17 | 2026-02-17 | ✅ Complete |
+| [spec-driven-collaboration](spec-driven-collaboration/) | 团队协作（双仓架构 + session 协议） | Context OS 实践 | HEAD@2026-02-17 | 2026-02-17 | ✅ Complete |
 
 ## Planned
 
@@ -21,4 +22,4 @@
 
 1. 浏览上表找到需要的知识模块
 2. 读 KNOWLEDGE.md 了解核心内容
-3. 在目标项目中调用 `/integrate-knowledge` 集成
+3. 在目标项目中用 `/apply` 集成到目标项目

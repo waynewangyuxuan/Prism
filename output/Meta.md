@@ -7,6 +7,7 @@
 | 模块 | 领域 | 来源项目 | 状态 |
 |------|------|---------|------|
 | [ai-context-orchestration/](ai-context-orchestration/) | AI 上下文编排 | SillyTavern + ComfyUI | ✅ 完成 |
+| [spec-driven-collaboration/](spec-driven-collaboration/) | 团队协作 | Context OS 实践 | ✅ 完成 |
 
 完整目录含 commit hash 和日期 → [INDEX.md](INDEX.md)
 

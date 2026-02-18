@@ -19,6 +19,12 @@
 /scan   → /extract → /distill → /validate
 ```
 
+应用到目标项目：
+
+```
+/apply  output/{module}/ --target {project-path}
+```
+
 Skill 定义在 [skills/Meta.md](skills/Meta.md)。
 
 ## 目录约定

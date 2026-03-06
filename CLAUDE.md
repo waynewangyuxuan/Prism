@@ -25,6 +25,12 @@
 /apply  output/{module}/ --target {project-path}
 ```
 
+端到端调研（在 Cowork 中使用）：
+
+```
+/research  "需求描述" → 自动完成 scan→extract→distill→validate
+```
+
 Skill 定义在 [skills/Meta.md](skills/Meta.md)。
 
 ## 目录约定

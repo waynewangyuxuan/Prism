@@ -8,6 +8,11 @@
 |--------|--------|----------------|--------|------|--------|
 | [ai-context-orchestration](ai-context-orchestration/) | AI 编排（上下文调度 + 管线组合） | SillyTavern, ComfyUI | HEAD@2026-02-17 | 2026-02-17 | ✅ Complete |
 | [spec-driven-collaboration](spec-driven-collaboration/) | 团队协作（双仓架构 + session 协议） | Context OS 实践 | HEAD@2026-02-17 | 2026-02-17 | ✅ Complete |
+| [kg-extraction-pipeline](kg-extraction-pipeline/) | KG 提取管线（实体合并、Gleaning、社区检测） | GraphRAG, nano-graphrag | HEAD@2026-02-18 | 2026-02-18 | ✅ Complete |
+| [context-os-bootstrap](context-os-bootstrap/) | Context OS 搭建（混乱→结构的渐进式迁移） | Context OS 实践 + Inxtone | HEAD@2026-02-19 | 2026-02-19 | ✅ Complete |
+| [research-context-os](research-context-os/) | 科研 Context OS（实验管理 + Infra 可插拔 + Benchmark） | MiroFlow, open_deep_research | HEAD@2026-02-25 | 2026-02-25 | ✅ Complete |
+| [exploratory-research-os](exploratory-research-os/) | 探索性科研 Context OS（文献→概念→原型） | eLabFTW, Zotero, Sacred | HEAD@2026-02-25 | 2026-02-25 | ✅ Complete |
+| [research-dashboard](research-dashboard/) | Markdown-driven 极简研究仪表盘 | Evidence.dev, MDX, Tufte | HEAD@2026-02-25 | 2026-02-25 | ✅ Complete |
 
 ## Planned
 

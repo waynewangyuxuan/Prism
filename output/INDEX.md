@@ -13,6 +13,14 @@
 | [research-context-os](research-context-os/) | 科研 Context OS（实验管理 + Infra 可插拔 + Benchmark） | MiroFlow, open_deep_research | HEAD@2026-02-25 | 2026-02-25 | ✅ Complete |
 | [exploratory-research-os](exploratory-research-os/) | 探索性科研 Context OS（文献→概念→原型） | eLabFTW, Zotero, Sacred | HEAD@2026-02-25 | 2026-02-25 | ✅ Complete |
 | [research-dashboard](research-dashboard/) | Markdown-driven 极简研究仪表盘 | Evidence.dev, MDX, Tufte | HEAD@2026-02-25 | 2026-02-25 | ✅ Complete |
+| [context-os](context-os/) | Context OS 完整知识体系（11 篇，非标准三件套） | Context OS 实践 | HEAD@2026-03-06 | 2026-03-06 | ✅ Complete |
+
+## Skills
+
+| Skill | Location | Description |
+|-------|----------|-------------|
+| [context-os-builder](../skills/context-os-builder/) | skills/context-os-builder/ | 交互式项目接管：把乱的文档变成 Context OS（SKILL.md + 7 references） |
+| [context-os-knowledge](../skills/context-os-knowledge/) | skills/context-os-knowledge/ | Context OS 概念百科 + 操作指南：回答设计理念、文件格式、维护规范（SKILL.md + 8 references） |
 
 ## Planned
 
